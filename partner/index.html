@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Partner – Klar &amp; Kunter</title>
+  <meta name="description" content="Lerne die Partner von Klar &amp; Kunter in Berlin und der Mecklenburgischen Seenplatte kennen." />
+  <style>
+    :root{
+      --paper:#f8f2e9;
+      --white:#fff;
+      --text:#201916;
+      --muted:#6e6660;
+      --line:rgba(32,25,22,.12);
+      --shadow:0 20px 50px rgba(34,26,23,.08);
+      --max:1240px;
+      --nav-h:78px;
+    }
+
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+
+    body{
+      margin:0;
+      font-family:Arial, Helvetica, sans-serif;
+      background:var(--paper);
+      color:var(--text);
+      line-height:1.6;
+      -webkit-font-smoothing:antialiased;
+      text-rendering:optimizeLegibility;
+    }
+
+    a{color:inherit;text-decoration:none}
+    h1,h2{
+      margin:0;
+      font-family:Georgia, "Times New Roman", serif;
+      font-weight:400;
+      letter-spacing:-.02em;
+    }
+    p{margin:0 0 1rem}
+
+    .container{
+      width:min(var(--max), calc(100% - 40px));
+      margin:0 auto;
+    }
+
+    .topbar{
+      position:sticky;
+      top:0;
+      z-index:100;
+      height:var(--nav-h);
+      background:rgba(252,250,247,.88);
+      backdrop-filter:blur(12px);
+      border-bottom:1px solid rgba(32,25,22,.08);
+    }
+
+    .topbar-inner{
+      width:min(var(--max), calc(100% - 40px));
+      height:100%;
+      margin:0 auto;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:24px;
+    }
+
+    .brand{
+      font-size:13px;
+      letter-spacing:.22em;
+      text-transform:uppercase;
+      white-space:nowrap;
+    }
+
+    .nav{
+      display:flex;
+      align-items:center;
+      justify-content:flex-end;
+      gap:10px;
+      flex-wrap:wrap;
+    }
+
+    .nav a{
+      padding:10px 12px;
+      border-radius:999px;
+      color:var(--muted);
+      font-size:12px;
+      letter-spacing:.08em;
+      text-transform:uppercase;
+      transition:.2s ease;
+    }
+
+    .nav a:hover,
+    .nav a:focus,
+    .nav a[aria-current="page"]{
+      background:var(--white);
+      color:var(--text);
+      outline:none;
+    }
+
+    .partner-hero{
+      position:relative;
+      overflow:hidden;
+      padding:clamp(92px, 13vw, 170px) 0 clamp(80px, 11vw, 138px);
+      background:
+        linear-gradient(rgba(255,244,237,.68), rgba(255,236,229,.54)),
+        url("../KuK Bilder/optimized/pastell-surface-1200.jpg") center/cover no-repeat;
+      border-bottom:1px solid var(--line);
+    }
+
+    .partner-hero::before,
+    .partner-hero::after{
+      content:"";
+      position:absolute;
+      border-radius:50%;
+      border:1px solid rgba(32,25,22,.10);
+      pointer-events:none;
+    }
+
+    .partner-hero::before{
+      width:320px;
+      height:320px;
+      right:-90px;
+      top:-115px;
+    }
+
+    .partner-hero::after{
+      width:160px;
+      height:160px;
+      left:-46px;
+      bottom:-80px;
+    }
+
+    .hero-content{
+      position:relative;
+      z-index:1;
+      max-width:860px;
+    }
+
+    .eyebrow{
+      margin-bottom:18px;
+      color:var(--muted);
+      font-size:11px;
+      letter-spacing:.22em;
+      text-transform:uppercase;
+    }
+
+    h1{
+      font-size:clamp(3.2rem, 8vw, 6.8rem);
+      line-height:.92;
+    }
+
+    .hero-copy{
+      max-width:720px;
+      margin:28px 0 0;
+      color:var(--muted);
+      font-size:clamp(1.05rem, 1.8vw, 1.3rem);
+    }
+
+    .partners-section{padding:64px 0 80px}
+
+    .partner-grid{
+      display:grid;
+      grid-template-columns:repeat(3, minmax(0, 1fr));
+      gap:20px;
+    }
+
+    .partner-card{
+      display:flex;
+      flex-direction:column;
+      padding:30px;
+      background:
+        linear-gradient(rgba(255,244,237,.64), rgba(255,236,229,.50)),
+        url("../KuK Bilder/optimized/pastell-surface-1200.jpg") center/cover no-repeat;
+      border:1px solid var(--line);
+      border-radius:26px;
+      box-shadow:var(--shadow);
+    }
+
+    .partner-logo{
+      display:grid;
+      place-items:center;
+      min-height:108px;
+      margin-bottom:22px;
+      padding:14px;
+      border:1px solid var(--line);
+      border-radius:16px;
+      background:rgba(255,255,255,.82);
+    }
+
+    .partner-logo img{
+      display:block;
+      width:auto;
+      height:auto;
+      max-width:min(100%, 244px);
+      max-height:78px;
+    }
+
+    .partner-card h2{
+      margin-bottom:12px;
+      font-size:1.75rem;
+      line-height:1.12;
+    }
+
+    .partner-card p{
+      color:var(--muted);
+      font-size:.98rem;
+    }
+
+    .partner-link{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      align-self:flex-start;
+      margin-top:auto;
+      padding:8px 0;
+      color:var(--text);
+      font-size:12px;
+      letter-spacing:.1em;
+      text-decoration:underline;
+      text-underline-offset:4px;
+      text-transform:uppercase;
+    }
+
+    .cooperation{padding:0 0 96px}
+
+    .cooperation-card{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:40px;
+      padding:42px;
+      border:1px solid var(--line);
+      border-radius:30px;
+      background:var(--white);
+      box-shadow:var(--shadow);
+    }
+
+    .cooperation-card h2{
+      margin-bottom:10px;
+      font-size:clamp(1.8rem, 3.3vw, 2.8rem);
+      line-height:1.08;
+    }
+
+    .cooperation-card p{margin:0;color:var(--muted)}
+
+    .button{
+      min-height:50px;
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      flex:0 0 auto;
+      padding:0 22px;
+      border-radius:999px;
+      background:var(--text);
+      color:#fff;
+      font-size:12px;
+      letter-spacing:.1em;
+      text-transform:uppercase;
+      transition:.2s ease;
+    }
+
+    .button:hover,.button:focus{background:#000;outline:none}
+
+    .footer{padding:36px 0 44px}
+    .footer-line{
+      display:flex;
+      justify-content:space-between;
+      gap:16px;
+      flex-wrap:wrap;
+      padding-top:20px;
+      border-top:1px solid var(--line);
+      color:var(--muted);
+      font-size:13px;
+    }
+    .footer-links{display:flex;flex-wrap:wrap;gap:16px}
+    .footer a:hover,.footer a:focus{text-decoration:underline;text-underline-offset:3px}
+
+    @media (max-width:900px){
+      .topbar{height:auto;padding:14px 0}
+      .topbar-inner{flex-direction:column;align-items:flex-start;gap:10px}
+      .nav{
+        width:100%;
+        justify-content:flex-start;
+      }
+      .partner-grid{grid-template-columns:1fr 1fr}
+    }
+
+    @media (max-width:640px){
+      .container,.topbar-inner{width:calc(100% - 24px)}
+      .nav{gap:6px}
+      .nav a{padding:8px 9px;font-size:11px;letter-spacing:.06em}
+      .partner-hero{padding:76px 0 82px}
+      h1{font-size:3.35rem}
+      .partners-section{padding:40px 0 48px}
+      .partner-grid{grid-template-columns:1fr}
+      .partner-card{padding:24px}
+      .cooperation{padding-bottom:72px}
+      .cooperation-card{align-items:flex-start;flex-direction:column;padding:28px}
+      .button{width:100%}
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="../">Klar &amp; Kunter</a>
+      <nav class="nav" aria-label="Hauptnavigation">
+        <a href="../#workshops">Workshops</a>
+        <a href="../#retreat">Retreat</a>
+        <a href="../gutscheine/">Gutscheine</a>
+        <a href="../#impressionen">Impressionen</a>
+        <a href="../#about">Über mich</a>
+        <a href="./" aria-current="page">Partner</a>
+        <a href="../#kontakt">Platz anfragen</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="partner-hero">
+      <div class="container">
+        <div class="hero-content">
+          <h1>Partner</h1>
+          <p class="hero-copy">Lerne die Menschen und Orte kennen, mit denen Klar &amp; Kunter zusammenarbeitet.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="partners-section" aria-label="Partnerübersicht">
+      <div class="container">
+        <div class="partner-grid">
+          <article class="partner-card">
+            <div class="partner-logo">
+              <img src="logos/pilates-bodyline.png" width="300" height="137" alt="" />
+            </div>
+            <h2>Pilates Bodyline</h2>
+            <p>Studio für Pilates, Spiraldynamik® und Achtsamkeit in Berlin-Charlottenburg.</p>
+            <a class="partner-link" href="https://www.pilatesbodyline.com/" aria-label="Zur Webseite von Pilates Bodyline">Zur Webseite <span aria-hidden="true">↗</span></a>
+          </article>
+
+          <article class="partner-card">
+            <div class="partner-logo">
+              <img src="logos/ulrichshusen.png" width="316" height="316" alt="" />
+            </div>
+            <h2>Schloss &amp; Gut Ulrichshusen</h2>
+            <p>Historisches Schloss und Gut mit Hotel, Ferienwohnungen und Veranstaltungsräumen in der Mecklenburgischen Seenplatte.</p>
+            <a class="partner-link" href="https://www.ulrichshusen.de/" aria-label="Zur Webseite von Schloss &amp; Gut Ulrichshusen">Zur Webseite <span aria-hidden="true">↗</span></a>
+          </article>
+
+          <article class="partner-card">
+            <div class="partner-logo">
+              <img src="logos/physiotherapie-rauh.png" width="800" height="109" alt="" />
+            </div>
+            <h2>Physiotherapie Rauh</h2>
+            <p>Privatpraxis von Christina-Maria Rauh für Physiotherapie, Osteopathie und Schwindeltherapie in Berlin-Schmargendorf.</p>
+            <a class="partner-link" href="https://physiotherapie-rauh.de/" aria-label="Zur Webseite von Physiotherapie Rauh">Zur Webseite <span aria-hidden="true">↗</span></a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="cooperation">
+      <div class="container">
+        <div class="cooperation-card">
+          <div>
+            <div class="eyebrow">Zusammenarbeit</div>
+            <h2>Du möchtest mit Klar &amp; Kunter zusammenarbeiten?</h2>
+            <p>Ich freue mich über Ideen für kreative Kooperationen in Berlin.</p>
+          </div>
+          <a class="button" href="mailto:klarundkunter@gmail.com?subject=Kooperation%20mit%20Klar%20%26%20Kunter">Kooperation anfragen</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-line">
+        <div>© Klar &amp; Kunter</div>
+        <div class="footer-links">
+          <a href="mailto:klarundkunter@gmail.com">klarundkunter@gmail.com</a>
+          <a href="./" aria-current="page">Partner</a>
+          <a href="../impressum/">Impressum</a>
+          <a href="../datenschutz/">Datenschutz</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
